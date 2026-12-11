@@ -2,7 +2,10 @@ import { useState } from 'react'
 import Header from './components/Header'
 import Gallery from './components/Gallery'
 import ProductInfo from './components/ProductInfo'
-import { producto } from './data/producto'
+import Specs from './components/Specs'
+import Reviews from './components/Reviews'
+import Footer from './components/Footer'
+import { producto, especificaciones, opiniones } from './data/producto'
 
 function App() {
   const [colorElegido, setColorElegido] = useState(producto.colores[0])
@@ -26,7 +29,10 @@ function App() {
           />
           <ProductInfo producto={producto} colorElegido={colorElegido} onElegirColor={elegirColor} />
         </div>
+        <Specs especificaciones={especificaciones} />
+        <Reviews opiniones={opiniones} />
       </main>
+      <Footer />
     </div>
   )
 }
