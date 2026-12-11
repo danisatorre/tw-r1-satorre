@@ -1,16 +1,68 @@
-# React + Vite
+# TW-R1 · Ficha de producto tecnológico
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Ficha de producto de unos auriculares (SonoMax Pro) al estilo de una tienda online, maquetada solo con clases de utilidad de Tailwind.
 
-Currently, two official plugins are available:
+Ejercicio de nivel fácil de Diseño de Interfaces Web hecho con **React** y **Tailwind CSS 4**.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Instalación y ejecución
 
-## React Compiler
+Requisitos: Node.js LTS y npm.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Abre http://localhost:5173 en el navegador.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Para generar la versión de producción: `npm run build`.
+
+## Estructura de componentes
+
+```
+src/
+├── main.jsx
+├── index.css            (solo @import "tailwindcss";)
+├── App.jsx              (estado de imagen y color seleccionados)
+├── data/producto.js     (producto, especificaciones y opiniones)
+└── components/
+    ├── Header.jsx       (logo y menú hamburguesa)
+    ├── Gallery.jsx      (imagen principal y miniaturas)
+    ├── ProductInfo.jsx  (precio, valoración, color, versión y unidades)
+    ├── Stars.jsx        (estrellas de valoración reutilizables)
+    ├── Specs.jsx        (tabla de especificaciones)
+    ├── Reviews.jsx      (3 opiniones en tarjetas)
+    └── Footer.jsx
+```
+
+| Componente | Recibe | Qué hace |
+|---|---|---|
+| `Header` | — | useState para abrir y cerrar el menú hamburguesa en móvil (md:hidden / hidden md:block). |
+| `Gallery` | imagenes, imagenSeleccionada, onSeleccionar | Al pulsar una miniatura llama a onSeleccionar y cambia la imagen principal. |
+| `ProductInfo` | producto, colorElegido, onElegirColor | Selector de color y de versión con botones, y contador de unidades. |
+| `Stars` | valor | Dibuja 5 estrellas en SVG. |
+| `Specs` | especificaciones | Tabla con filas alternas (odd:bg-gray-50). |
+| `Reviews` | opiniones | Rejilla sm:grid-cols-2 lg:grid-cols-3. |
+
+## Requisitos cubiertos
+
+- Cabecera con logo y menú hamburguesa en móvil.
+- Galería con miniaturas que cambian la imagen principal.
+- Nombre, precio, valoración con estrellas y descripción.
+- Selector de color y de versión con botones.
+- Tabla de especificaciones técnicas.
+- 3 opiniones en tarjetas.
+- useState para la imagen seleccionada y la opción elegida.
+- Responsive con sm:, md: y lg: usando flex y grid.
+- Estados hover: y focus: en los elementos interactivos, sin archivos CSS propios.
+- Ampliaciones: contador de unidades con + y −, y transiciones con transition y duration-*.
+
+## Recursos
+
+- Documentación oficial de Tailwind (tailwindcss.com/docs) y de React (react.dev).
+- Las imágenes son ilustraciones SVG propias guardadas en `public/img`.
+
+## Origen del código
+
+- El código de este proyecto lo he hecho yo con ayuda de IA y de la documentación oficial de tailwind
+- La IA la he usado también para que me genere los svg que uso de imagenes en la web
