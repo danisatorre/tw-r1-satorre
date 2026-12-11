@@ -1,10 +1,17 @@
 import { useState } from 'react'
 import Header from './components/Header'
 import Gallery from './components/Gallery'
+import ProductInfo from './components/ProductInfo'
 import { producto } from './data/producto'
 
 function App() {
+  const [colorElegido, setColorElegido] = useState(producto.colores[0])
   const [imagenSeleccionada, setImagenSeleccionada] = useState(producto.colores[0].imagen)
+
+  const elegirColor = (color) => {
+    setColorElegido(color)
+    setImagenSeleccionada(color.imagen)
+  }
 
   return (
     <div className="min-h-screen bg-gray-50 text-gray-900">
@@ -17,6 +24,7 @@ function App() {
             onSeleccionar={setImagenSeleccionada}
             nombre={producto.nombre}
           />
+          <ProductInfo producto={producto} colorElegido={colorElegido} onElegirColor={elegirColor} />
         </div>
       </main>
     </div>
